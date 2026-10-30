@@ -1,0 +1,178 @@
+# Pavyzdinis dashboard'as (Settings -> Dashboards -> Add dashboard -> "New dashboard from scratch",
+# tada Raw configuration editor ir įklijuoti). Entity ID atitinka integracijos pavadinimą
+# "Midea Heat Pump"; jei pavadinote kitaip, pakeiskite prefiksą midea_heat_pump_.
+title: Šilumos siurblys
+views:
+  - title: Apžvalga
+    path: overview
+    icon: mdi:heat-pump
+    cards:
+      - type: thermostat
+        entity: climate.midea_heat_pump_zone_1
+        name: Zona 1 (vanduo)
+        features:
+          - type: climate-hvac-modes
+            hvac_modes: [off, heat, cool, auto]
+
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: tile
+            entity: select.midea_heat_pump_mode
+            name: Režimas
+            features:
+              - type: select-options
+          - type: tile
+            entity: sensor.midea_heat_pump_operation_mode
+            name: Veikia dabar
+          - type: tile
+            entity: switch.midea_heat_pump_zone_1_power
+            name: Zona 1 maitinimas
+          - type: tile
+            entity: switch.midea_heat_pump_climate_curve_zone_1
+            name: Klimato kreivė
+          - type: tile
+            entity: switch.midea_heat_pump_silent_mode
+            name: Tylus režimas
+          - type: tile
+            entity: switch.midea_heat_pump_eco_mode
+            name: ECO
+
+      - type: entities
+        title: Temperatūros
+        entities:
+          - entity: sensor.midea_heat_pump_outdoor_temperature_t4
+            name: Lauko (T4)
+          - entity: sensor.midea_heat_pump_water_inlet_temperature_tw_in
+            name: Grįžtantis vanduo (Tw_in)
+          - entity: sensor.midea_heat_pump_total_outlet_water_temperature_t1
+            name: Paduodamas vanduo (T1)
+          - entity: sensor.midea_heat_pump_water_delta_t
+            name: Delta T
+          - entity: sensor.midea_heat_pump_discharge_temperature_tp
+            name: Kompresoriaus išmetimas (Tp)
+          - entity: sensor.midea_heat_pump_suction_temperature_th
+            name: Kompresoriaus įsiurbimas (Th)
+          - entity: sensor.midea_heat_pump_inverter_module_temperature_tf
+            name: Inverterio modulis (TF)
+
+      - type: entities
+        title: Darbas
+        entities:
+          - entity: sensor.midea_heat_pump_compressor_frequency
+            name: Kompresoriaus dažnis
+          - entity: sensor.midea_heat_pump_fan_speed
+            name: Ventiliatorius
+          - entity: sensor.midea_heat_pump_water_flow
+            name: Vandens srautas
+          - entity: sensor.midea_heat_pump_high_pressure_p1
+            name: Aukštas slėgis (P1)
+          - entity: sensor.midea_heat_pump_low_pressure_p2
+            name: Žemas slėgis (P2)
+          - entity: sensor.midea_heat_pump_outdoor_unit_current
+            name: Srovė
+          - entity: sensor.midea_heat_pump_outdoor_unit_voltage
+            name: Įtampa
+          - entity: binary_sensor.midea_heat_pump_defrosting
+            name: Atšildymas
+          - entity: binary_sensor.midea_heat_pump_internal_circulation_pump
+            name: Cirkuliacinis siurblys
+          - entity: sensor.midea_heat_pump_error
+            name: Klaida
+
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+          - type: gauge
+            entity: sensor.midea_heat_pump_heating_cop_filtered
+            name: COP
+            min: 0
+            max: 7
+            severity:
+              green: 3.5
+              yellow: 2.5
+              red: 0
+          - type: gauge
+            entity: sensor.midea_heat_pump_heating_power_consumption
+            name: Galia, kW
+            min: 0
+            max: 4
+          - type: gauge
+            entity: sensor.midea_heat_pump_heating_capacity
+            name: Šiluma, kW
+            min: 0
+            max: 8
+
+      - type: history-graph
+        title: Temperatūros (24 h)
+        hours_to_show: 24
+        entities:
+          - sensor.midea_heat_pump_outdoor_temperature_t4
+          - sensor.midea_heat_pump_water_inlet_temperature_tw_in
+          - sensor.midea_heat_pump_total_outlet_water_temperature_t1
+
+      - type: history-graph
+        title: Kompresorius ir galia (24 h)
+        hours_to_show: 24
+        entities:
+          - sensor.midea_heat_pump_compressor_frequency
+          - sensor.midea_heat_pump_heating_power_consumption
+          - sensor.midea_heat_pump_heating_cop_filtered
+
+      - type: statistics-graph
+        title: Suvartota energija per dieną
+        chart_type: bar
+        period: day
+        days_to_show: 30
+        stat_types: [change]
+        entities:
+          - sensor.midea_heat_pump_total_energy_consumption
+          - sensor.midea_heat_pump_total_heat_output
+
+  - title: Parametrai
+    path: parameters
+    icon: mdi:tune
+    cards:
+      - type: entities
+        title: Šildymo kreivė (sava, nr. 9)
+        entities:
+          - select.midea_heat_pump_climate_curve_zone_1
+          - number.midea_heat_pump_heating_custom_curve_outdoor_t4_point_1_t4h1
+          - number.midea_heat_pump_heating_custom_curve_water_t1_point_1_t1seth1
+          - number.midea_heat_pump_heating_custom_curve_outdoor_t4_point_2_t4h2
+          - number.midea_heat_pump_heating_custom_curve_water_t1_point_2_t1seth2
+          - sensor.midea_heat_pump_climate_curve_target_zone_1
+      - type: entities
+        title: Šildymo ribos
+        entities:
+          - number.midea_heat_pump_heating_max_outdoor_temperature_t4hmax
+          - number.midea_heat_pump_heating_min_outdoor_temperature_t4hmin
+          - number.midea_heat_pump_heating_curve_differential_dt1sh
+          - number.midea_heat_pump_heating_setback_dtsh
+          - number.midea_heat_pump_auto_mode_heating_max_outdoor_temperature_t4autohmax
+          - number.midea_heat_pump_auto_mode_cooling_min_outdoor_temperature_t4autocmin
+          - number.midea_heat_pump_power_input_limitation_level
+          - number.midea_heat_pump_pump_delay_after_compressor_stop
+      - type: entities
+        title: Funkcijos
+        entities:
+          - switch.midea_heat_pump_heating_function
+          - switch.midea_heat_pump_cooling_function
+          - switch.midea_heat_pump_dhw_function
+          - switch.midea_heat_pump_double_zone
+          - switch.midea_heat_pump_room_temperature_function
+          - select.midea_heat_pump_zone_1_heating_emitter
+          - select.midea_heat_pump_silent_mode_level
+      - type: entities
+        title: Informacija
+        entities:
+          - sensor.midea_heat_pump_hydraulic_module_type
+          - sensor.midea_heat_pump_unit_capacity
+          - sensor.midea_heat_pump_hydraulic_module_software_version
+          - sensor.midea_heat_pump_wired_controller_software_version
+          - sensor.midea_heat_pump_modbus_protocol_version
+          - sensor.midea_heat_pump_compressor_operating_time
+          - sensor.midea_heat_pump_heating_cumulative_efficiency_scop
+          - sensor.midea_heat_pump_error_code_2

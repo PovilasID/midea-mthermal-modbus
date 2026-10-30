@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Prisijungimas prie Elfin EW11 šliuzo",
+        "description": "EW11 turi būti **Modbus** protokolo režime (Modbus TCP į RTU šliuzas), 9600 8N1. Modbus adresas nustatomas laidiniame valdiklyje (FOR SERVICEMAN > HMI address for BMS), numatytasis 1.",
+        "data": {
+          "name": "Pavadinimas",
+          "host": "Šliuzo IP adresas",
+          "port": "TCP prievadas",
+          "unit_id": "Modbus adresas (slave id)",
+          "protocol": "Protokolas",
+          "scan_interval": "Apklausos intervalas"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nepavyksta prisijungti prie šliuzo. Patikrinkite IP adresą, prievadą ir ar prie EW11 neprisijungęs kitas klientas.",
+      "modbus_exception": "Šliuzas atsakė, bet šilumos siurblys atmetė užklausą. Patikrinkite Modbus adresą ir EW11 protokolo režimą (turi būti Modbus, ne transparent TCP).",
+      "invalid_response": "Neteisingas Modbus atsakymas. Patikrinkite EW11 protokolo nustatymą (Modbus / transparent TCP) ir pabandykite kitą protokolo parinktį.",
+      "unknown": "Netikėta klaida, žr. žurnalą."
+    },
+    "abort": {
+      "already_configured": "Šis šliuzas / Modbus adresas jau sukonfigūruotas."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Apklausos nustatymai",
+        "data": {
+          "scan_interval": "Apklausos intervalas (valdymo ir jutiklių registrai)",
+          "params_scan_interval": "Apklausos intervalas (parametrų registrai 200–290)",
+          "protocol": "Protokolas",
+          "timeout": "Užklausos laukimo laikas",
+          "request_gap": "Pauzė tarp Modbus užklausų"
+        }
+      }
+    }
+  },
+  "selector": {
+    "protocol": {
+      "options": {
+        "tcp": "Modbus TCP (EW11 protokolas = Modbus)",
+        "rtu_over_tcp": "Modbus RTU per TCP (EW11 protokolas = None / transparent)"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "state": {
+          "auto": "Automatinis",
+          "cooling": "Vėsinimas",
+          "heating": "Šildymas"
+        }
+      },
+      "silent_level": {
+        "state": {
+          "level_1": "Tylus 1 lygis",
+          "level_2": "Tylus 2 lygis",
+          "boost": "Boost"
+        }
+      },
+      "forced": {
+        "state": {
+          "normal": "Įprastai",
+          "forced_on": "Priverstinai įjungta",
+          "forced_off": "Priverstinai išjungta"
+        }
+      },
+      "emission": {
+        "state": {
+          "underfloor": "Grindinis šildymas",
+          "fan_coil": "Ventiliatorinis konvektorius",
+          "radiator": "Radiatorius"
+        }
+      },
+      "solar_function": {
+        "state": {
+          "none": "Be saulės kolektoriaus",
+          "solar_and_heat_pump": "Saulės kolektorius ir šilumos siurblys",
+          "solar_only": "Tik saulės kolektorius"
+        }
+      }
+    },
+    "sensor": {
+      "operation_mode": {
+        "state": {
+          "off": "Išjungta",
+          "cooling": "Vėsinimas",
+          "heating": "Šildymas",
+          "dhw": "Karštas vanduo"
+        }
+      },
+      "operating_state": {
+        "state": {
+          "idle": "Laukimas",
+          "cooling": "Vėsinimas",
+          "heating": "Šildymas"
+        }
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "state": {
+          "off": "Išjungta",
+          "heat_pump": "Šilumos siurblys",
+          "performance": "Priverstinis (boost)"
+        }
+      }
+    }
+  },
+  "services": {
+    "write_register": {
+      "name": "Rašyti registrą",
+      "description": "Įrašo neapdorotą 16 bitų reikšmę į šilumos siurblio registrą (funkcija 06). Naudoti atsargiai.",
+      "fields": {
+        "device_id": { "name": "Šilumos siurblys", "description": "Į kurį siurblį rašyti (reikia tik kai sukonfigūruoti keli)." },
+        "address": { "name": "Registro adresas", "description": "Modbus registro adresas (nuo 0, pvz. 269 = PLC 40270)." },
+        "value": { "name": "Reikšmė", "description": "Neapdorota reikšmė 0–65535 (neigiamos konvertuojamos į dvejetainį papildinį)." }
+      }
+    },
+    "read_register": {
+      "name": "Skaityti registrus",
+      "description": "Nuskaito registrus tiesiai iš šilumos siurblio ir grąžina neapdorotas reikšmes.",
+      "fields": {
+        "device_id": { "name": "Šilumos siurblys", "description": "Iš kurio siurblio skaityti (reikia tik kai sukonfigūruoti keli)." },
+        "address": { "name": "Pradinis adresas", "description": "Pirmo Modbus registro adresas (nuo 0)." },
+        "count": { "name": "Kiekis", "description": "Iš eilės einančių registrų skaičius (1–125). Registrams 200–290 kai kurios versijos leidžia tik 1." }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+write_register:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: midea_mthermal
+    address:
+      required: true
+      example: 269
+      selector:
+        number:
+          min: 0
+          max: 65535
+          mode: box
+    value:
+      required: true
+      example: 1
+      selector:
+        number:
+          min: -32768
+          max: 65535
+          mode: box
+
+read_register:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: midea_mthermal
+    address:
+      required: true
+      example: 100
+      selector:
+        number:
+          min: 0
+          max: 65535
+          mode: box
+    count:
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 125
+          mode: box

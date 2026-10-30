@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the Elfin EW11 gateway",
+        "description": "The EW11 must be in **Modbus** protocol mode (Modbus TCP to RTU gateway), 9600 8N1. The Modbus address is set on the wired controller (FOR SERVICEMAN > HMI address for BMS), default 1.",
+        "data": {
+          "name": "Name",
+          "host": "Gateway IP address",
+          "port": "TCP port",
+          "unit_id": "Modbus address (slave id)",
+          "protocol": "Protocol",
+          "scan_interval": "Polling interval"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the gateway. Check the IP address, port and that nothing else is connected to the EW11.",
+      "modbus_exception": "The gateway answered but the heat pump rejected the request. Check the Modbus address and the EW11 protocol mode (must be Modbus, not transparent TCP).",
+      "invalid_response": "Invalid Modbus response. Check the EW11 protocol setting (Modbus vs. transparent TCP) and try the other protocol option.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This gateway / Modbus address is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling options",
+        "data": {
+          "scan_interval": "Polling interval (control and sensor registers)",
+          "params_scan_interval": "Polling interval (parameter registers 200-290)",
+          "protocol": "Protocol",
+          "timeout": "Request timeout",
+          "request_gap": "Pause between Modbus requests"
+        }
+      }
+    }
+  },
+  "selector": {
+    "protocol": {
+      "options": {
+        "tcp": "Modbus TCP (EW11 protocol = Modbus)",
+        "rtu_over_tcp": "Modbus RTU over TCP (EW11 protocol = None / transparent)"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "state": {
+          "auto": "Auto",
+          "cooling": "Cooling",
+          "heating": "Heating"
+        }
+      },
+      "silent_level": {
+        "state": {
+          "level_1": "Silent level 1",
+          "level_2": "Silent level 2",
+          "boost": "Boost"
+        }
+      },
+      "forced": {
+        "state": {
+          "normal": "Normal",
+          "forced_on": "Forced on",
+          "forced_off": "Forced off"
+        }
+      },
+      "emission": {
+        "state": {
+          "underfloor": "Underfloor heating",
+          "fan_coil": "Fan coil unit",
+          "radiator": "Radiator"
+        }
+      },
+      "solar_function": {
+        "state": {
+          "none": "No solar",
+          "solar_and_heat_pump": "Solar and heat pump",
+          "solar_only": "Solar only"
+        }
+      }
+    },
+    "sensor": {
+      "operation_mode": {
+        "state": {
+          "off": "Off",
+          "cooling": "Cooling",
+          "heating": "Heating",
+          "dhw": "Hot water"
+        }
+      },
+      "operating_state": {
+        "state": {
+          "idle": "Idle",
+          "cooling": "Cooling",
+          "heating": "Heating"
+        }
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "state": {
+          "off": "Off",
+          "heat_pump": "Heat pump",
+          "performance": "Forced (boost)"
+        }
+      }
+    }
+  },
+  "services": {
+    "write_register": {
+      "name": "Write register",
+      "description": "Writes a raw 16-bit value to a holding register of the heat pump (function code 06). Use with care.",
+      "fields": {
+        "device_id": { "name": "Heat pump", "description": "Which heat pump to write to (only needed with several heat pumps)." },
+        "address": { "name": "Register address", "description": "Modbus register address (0-based, e.g. 269 = PLC 40270)." },
+        "value": { "name": "Value", "description": "Raw value 0-65535 (negative values are converted to two's complement)." }
+      }
+    },
+    "read_register": {
+      "name": "Read registers",
+      "description": "Reads holding registers directly from the heat pump and returns the raw values.",
+      "fields": {
+        "device_id": { "name": "Heat pump", "description": "Which heat pump to read (only needed with several heat pumps)." },
+        "address": { "name": "Start address", "description": "First Modbus register address (0-based)." },
+        "count": { "name": "Count", "description": "Number of consecutive registers (1-125). Registers 200-290 may only allow 1 on some firmware." }
+      }
+    }
+  }
+}
