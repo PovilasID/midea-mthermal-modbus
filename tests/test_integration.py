@@ -424,3 +424,15 @@ async def test_last_error_is_remembered_and_restored(hass: HomeAssistant, entry,
     state = _state(hass, last)
     assert state.state == "E8: Water flow failure"
     assert state.attributes["code"] == "E8"
+
+
+async def test_brand_icon_is_served_locally(hass: HomeAssistant, entry, hass_client) -> None:
+    """HA >= 2026.3 serves custom_components/<domain>/brand/icon.png itself."""
+    from homeassistant.setup import async_setup_component
+
+    assert await async_setup_component(hass, "brands", {})
+    client = await hass_client()
+    for image in ("icon.png", "icon@2x.png", "logo.png"):
+        response = await client.get(f"/api/brands/integration/{DOMAIN}/{image}")
+        assert response.status == 200, image
+        assert (await response.read())[:8] == b"\x89PNG\r\n\x1a\n"

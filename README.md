@@ -17,7 +17,8 @@ siurbliams, prijungtiems per **Elfin EW11** (WiFi ↔ RS-485) šliuzą. Integrac
 | `number` | Visi montuotojo parametrai (209–290): kreivių taškai, T4 ribos, delta T, užlaikymai, galios apribojimas… | 72 |
 
 Papildomai: paslaugos `midea_mthermal.read_register` / `midea_mthermal.write_register` bet kuriam
-registrui, diagnostikos failas su visais registrais, vertimai LT/EN.
+registrui, diagnostikos failas su visais registrais, vertimai LT/EN. Integracija turi savo piktogramą
+(`brand/` katalogas, HA ≥ 2026.3), todėl HACS ir *Įrenginiai ir paslaugos* ją rodo be brands PR.
 
 Entity, kurių jūsų įrenginys neturi (DHW, 2 zona, saulės kolektorius, IBH/TBH ir pan.), sukuriamos,
 bet **išjungtos pagal nutylėjimą** – integracija tai nustato iš registrų 210/211/198. Įjungti galima
@@ -195,7 +196,7 @@ python tools/simulator.py --max-count 40 --without 190-199   # valdiklis su trum
 python tools/simulator.py --image tests/fixtures/mha_v6w_v41.json   # tikro 6 kW R32 split atvaizdas
 python tools/scan_registers.py --host <EW11_IP>     # visų registrų dump'as iš tikro įrenginio
 pip install pytest-homeassistant-custom-component
-pytest -q                                           # 20 testų: klientas, config flow, visos platformos, tikras dump'as, klaidos
+pytest -q                                           # 21 testų: klientas, config flow, visos platformos, tikras dump'as, klaidos, piktograma
 ```
 
 ## 6. Klaidų kodai
